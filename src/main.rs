@@ -1,4 +1,6 @@
 pub mod Task;
+pub mod error;
+
 use ::std::env;
 use axum::{
     Router,
@@ -11,7 +13,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::net::SocketAddr;
 use tokio::task::id;
-use crate::Task::Route::router;
+use crate::Task::route::router;
 
 #[tokio::main]
 async fn main() {
@@ -30,7 +32,7 @@ async fn main() {
     // Create app with routes
     let app = Router::new()
         .route("/", get(root))
-        .nest("/api", Task::Route::router());
+        .nest("/api", Task::route::router());
 
     let address = SocketAddr::from(([127, 0, 0, 1], port));
     // Bind this server to a localhost IP with appropriate port

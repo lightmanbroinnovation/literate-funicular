@@ -1,5 +1,5 @@
-pub mod Task;
+pub mod task;
 
-pub mod Dto;
-pub mod Route;
-pub mod Service;
+pub mod dto;
+pub mod route;
+pub mod service;
